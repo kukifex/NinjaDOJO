@@ -1,7 +1,7 @@
 /* kern.js - the heart: version, settings, saved game, clock, scenes. Everything waits on the game's own clock (NJ.warte), so slow motion,
    pause and fast tests work everywhere. window.NJ is the only global. */
 export const NJ = window.NJ = {
-    VERSION: '1.0.0', q: new URLSearchParams(location.search), jetzt: 0, zeitlupe: 1, pause: false, szene: null, szenen: {}, fehler: [], horcher: {}, einst: { ton: true, musik: true, stimme: true, guete: 'auto', tempo: false }, stand: null
+    VERSION: '1.0.1', q: new URLSearchParams(location.search), jetzt: 0, zeitlupe: 1, pause: false, szene: null, szenen: {}, fehler: [], horcher: {}, einst: { ton: true, musik: true, stimme: true, guete: 'auto', tempo: false }, stand: null
 };
 const KEY = 'ninjadojo-stand', EKEY = 'ninjadojo-einst';
 export const LEER = () => ({ v: 1, lern: null, welten: [0, 0, 0, 0, 0], finale: [0, 0, 0, 0, 0], drachen: { rokan: 0, zefi: 0, nilo: 0, bramo: 0, lumi: 0 }, steine: 0, besitz: [], trage: {}, dojo: {}, bilder: {}, mandala: {}, held: 'rokan', gezeigt: {}, runden: 0 });

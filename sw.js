@@ -1,7 +1,7 @@
 /* NinjaDOJO - sw.js: offline. The app files are stored at installation; a new version replaces them.
    VERSION, STAND and the list are written by tools\Update-Dateilisten.ps1 - do not edit by hand. */
-var VERSION = '1.0.0';
-var STAND = '5a85062c17';
+var VERSION = '1.0.1';
+var STAND = 'bcafabf57d';
 var KERN = 'ninjadojo-' + VERSION + '-' + STAND;
 var STIMME = 'ninjadojo-stimme';      // the voice files survive app updates: their names carry a checksum
 var STIMMEN = ['stimme/s0-0d9080c1.bin', 'stimme/s1-0d0d1e2f.bin', 'stimme/s2-4faebd3e.bin'];
@@ -228,7 +228,9 @@ self.addEventListener('install', function (ev) {
     }).then(function () { return self.skipWaiting(); }));
 });
 // the voice (2 MB) comes after the start, so that it does not hold up a new version (js/frisch.js sends the message)
-self.addEventListener('message', function (ev) { if (ev.data === 'nachladen') { ev.waitUntil(stimmeHolen().then(datenHolen)); } });
+self.addEventListener('message', function (ev) { if (ev.data === 'nachladen') { ev.waitUntil(stimmeHolen()); }
+    // small portions with pauses between them: a new version can only take over while the old worker has nothing to do (js/haupt.js asks again)
+    if (ev.data === 'daten' && ev.ports[0]) { ev.waitUntil(datenHolen(8).then(function (rest) { ev.ports[0].postMessage(rest); })); } });
 // fetch missing voice files, drop old ones; if one fails it comes with its first use
 function stimmeHolen() {
     return caches.open(STIMME).then(function (c) {
@@ -239,15 +241,16 @@ function stimmeHolen() {
         });
     }).catch(function () { /* works without */ });
 }
-function datenHolen() {
+function datenHolen(zahl) {
     return caches.open(DATENK).then(function (c) {
         return c.keys().then(function (da) {
             var hat = {}, soll = {}, offen = []; Object.keys(DATEN).forEach(function (p) { soll[new URL(p + '?h=' + DATEN[p], self.registration.scope).href] = 1; });
             da.forEach(function (r) { if (soll[r.url]) { hat[r.url] = 1; } else { c.delete(r); } }); offen = Object.keys(soll).filter(function (u) { return !hat[u]; });
+            var rest = Math.max(0, offen.length - zahl); offen = offen.slice(0, zahl);
             function weiter() { var u = offen.shift(); return u ? c.add(u).catch(function () { /* comes with its first use */ }).then(weiter) : null; }
-            return Promise.all([weiter(), weiter(), weiter(), weiter()]);
+            return Promise.all([weiter(), weiter(), weiter(), weiter()]).then(function () { return rest; });
         });
-    }).catch(function () { /* works without */ });
+    }).catch(function () { return 0; });
 }
 self.addEventListener('activate', function (ev) {
     var gabAlte = false;
