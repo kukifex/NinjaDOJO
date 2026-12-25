@@ -1,0 +1,10 @@
+{
+    "titel": "NinjaDOJO",
+    "text": "Rechnen mit Ninja-Kraft",
+    "bild": "img/app-512.png",
+    "farbe": "#d9261c",
+    "status": "preview",
+    "ab": 6,
+    "reihenfolge": 14,
+    "version": "js/kern.js"
+}

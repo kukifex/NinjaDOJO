@@ -1,0 +1,13 @@
+/* dojo-daten.js - what can be earned in the dojo: suits, dragon colours, banners and things for the courtyard. Prices in dojo stones (3 per fight). */
+export const HOEHE = 1;
+// suit = [skin, suit, dark, metal, ink, bandage, hair, scarf, glow]; null keeps the own colour. Works for every ninja.
+export const ANZUEGE = [
+    { id: 'eigen', preis: 0, f: null }, { id: 'nacht', preis: 6, f: [null, '#2b2f4a', '#171a2e', '#c9d2e6', '#0f1020', '#8f9ab8', null, '#e2321f'] }, { id: 'gold', preis: 12, f: [null, '#f1b938', '#a8701a', '#fff6dc', '#4a2a18', '#fff3da', null, '#8f1a1c'] }, { id: 'schnee', preis: 9, f: [null, '#eef4f8', '#9fb6cc', '#36c6d3', '#2b3a55', '#ffffff', null, '#36c6d3'] },
+    { id: 'koralle', preis: 9, f: [null, '#ff7a5c', '#b83a4a', '#ffe9b0', '#3a1a34', '#fff3da', null, '#36c6d3'] }, { id: 'wald', preis: 9, f: [null, '#3f7d4b', '#1f4a34', '#d9a13a', '#1f2a22', '#e9e4c4', null, '#ffb02e'] }, { id: 'neon', preis: 15, f: [null, '#19c2a8', '#144a6e', '#ffe36a', '#101a34', '#d8fff4', null, '#ff4f9a'] }, { id: 'kirsch', preis: 12, f: [null, '#e87fa8', '#a03c6a', '#fff6dc', '#3a1a34', '#fff0f4', null, '#7b3fd0'] }
+];
+// dragon = [scales, belly, dark, horn, ink, teeth, mane, fin, glow, eye]
+export const DRACHENFARBEN = [
+    { id: 'eigen', preis: 0, f: null }, { id: 'gold', preis: 12, f: ['#f1b938', '#fff6dc', '#a8701a', '#fff6dc', '#2a1a12', '#fffdf6', '#e2321f', '#ff8a1e', '#ffe36a', '#ffffff'] }, { id: 'nacht', preis: 9, f: ['#2b2f5a', '#8f9ab8', '#171a2e', '#c9d2e6', '#0f1020', '#ffffff', '#36c6d3', '#36c6d3', '#a5f3ff', '#ffe36a'] }, { id: 'kirsch', preis: 9, f: ['#e87fa8', '#fff0f4', '#a03c6a', '#fff6dc', '#3a1a34', '#ffffff', '#fffaf0', '#ffc0cc', '#ffe0ea', '#fff3a0'] }, { id: 'jade', preis: 9, f: ['#19a88a', '#d8fff4', '#0f5a5a', '#f1b938', '#0f2a2a', '#ffffff', '#ffe36a', '#8ff0d0', '#d8fff4', '#ffe36a'] }, { id: 'schnee', preis: 12, f: ['#f4f8fb', '#c9e4f4', '#9fb6cc', '#8fdcff', '#24344f', '#ffffff', '#8fdcff', '#c9f0ff', '#e9feff', '#36c6d3'] }
+];
+export const BANNER = [{ id: 'eigen', preis: 0, f: ['#e2321f', '#ffc53d'] }, { id: 'meer', preis: 6, f: ['#2f6d9a', '#c9f0ff'] }, { id: 'wald', preis: 6, f: ['#3f7d4b', '#f1e38a'] }, { id: 'nacht', preis: 6, f: ['#3a2a6a', '#ffe36a'] }, { id: 'kirsch', preis: 6, f: ['#d85f8a', '#fff0f4'] }, { id: 'tusche', preis: 9, f: ['#1b1420', '#f7ecd6'] }];
+export const DINGE = [{ id: 'laterne', preis: 6 }, { id: 'trommel', preis: 9 }, { id: 'baum', preis: 9 }, { id: 'gong', preis: 12 }, { id: 'teich', preis: 12 }, { id: 'puppe', preis: 6 }, { id: 'waffen', preis: 9 }, { id: 'drachenstatue', preis: 18 }];
